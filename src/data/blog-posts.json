@@ -1208,5 +1208,52 @@
       "ownRun": "7a3980d1-653c-8320-ad2f-85fa4b612284",
       "sharedLockClaimed": false
     }
+  },
+  {
+    "website": "https://aurorasalondubai.com",
+    "slotId": "aurorasalondubai.com|2026-11-30|1",
+    "slot": 16,
+    "originalScheduledAt": "2026-11-30T03:00:00+04:00",
+    "publishAt": "2026-11-30T03:00:00+04:00",
+    "slug": "2026-11-30-quality-review",
+    "title": "30 November editorial quality review",
+    "heading": "",
+    "description": "",
+    "language": "en",
+    "searchIntent": "Find a distinct substantive question for the last original salon-publication position.",
+    "published": false,
+    "publicationReady": false,
+    "publicationStatus": "skipped-quality",
+    "publicationEnabled": false,
+    "noAutomaticCatchup": true,
+    "datePublished": "",
+    "dateModified": "",
+    "image": "",
+    "imageAlt": "",
+    "imageApproved": false,
+    "intro": "",
+    "sections": [],
+    "qualitySkipReason": "All13 existing published guides and current treatment/location/booking sources compared. Returning with existing lash or nail work repeats infill/combined-visit and nail-brief guides; comparing lash labels or VIP listings repeats the service-choice guides and current landing page; event timing, a companion/friend, booking for another adult, changed appointment, Dubai time and entrance/access are already answered. Preparation/aftercare questions are already directed to the salon. No newly confirmed treatment protocol, booking/payment policy or service inclusion supports a distinct substantive standalone answer. Generated neighbourhood/service copy and testimonials are not treated as new primary evidence for a treatment or outcome. No medical advice, filler, neighbourhood variant or automatic catch-up.",
+    "qualityReviewedAt": "2026-11-29T23:04:31.000Z",
+    "sources": [
+      "src/data/blog-posts.json",
+      "src/data/services.json",
+      "src/data/service-pages.json",
+      "src/data/site.json",
+      "src/data/locaties.json",
+      "src/data/blog.ts",
+      "https://aurorasalondubai.com/blog/",
+      "https://aurorasalondubai.com/beautysalon-azizi-riviera/"
+    ],
+    "priorPublicationCheck": {
+      "main": "5d8d41f8fced95e3ff8bd7c692a7f331f703b8a6",
+      "deployment": "67a19d9f-9341-42b2-84e6-64f3bc5ddfa6 completed/success fresh native GitHub check",
+      "actions": 0,
+      "openPRs": 0,
+      "previousCentralRun": "81f216e0-4960-8330-bf6e-478cb9f848fb completed",
+      "ownCentralRun": "5d900517-6058-8330-97b1-15e5717dd262",
+      "captain": "Fresh Sites33 source09030f2971e1c81612eb7817d75b218cf2c441aa; no unfinished older slot; noMonday position.",
+      "sharedLockClaimed": false
+    }
   }
 ]
