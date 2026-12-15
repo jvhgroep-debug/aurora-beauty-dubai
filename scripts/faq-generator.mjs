@@ -28,7 +28,7 @@ export function generateFaqs(wijk, isHomeBase) {
       {
         question: 'What are the opening hours of Aurora Beauty Lounge?',
         answer:
-          'Aurora Beauty Lounge is open Monday to Saturday from 8:00 AM to 10:00 PM, and Sunday from 10:00 AM to 5:00 PM. We recommend booking in advance to secure your preferred time slot.',
+          'Aurora Beauty Lounge is open every day from 11:00 AM to 9:00 PM. We recommend booking in advance to secure your preferred time slot.',
       },
       {
         question: 'Does Aurora Beauty Lounge serve clients from other Dubai neighbourhoods?',
@@ -65,7 +65,7 @@ export function generateFaqs(wijk, isHomeBase) {
     },
     {
       question: `What are the opening hours for ${naam} clients visiting Aurora?`,
-      answer: `${SALON_NAME} is open Monday to Saturday, 8:00 AM – 10:00 PM, and Sunday, 10:00 AM – 5:00 PM. ${naam} residents can book morning, afternoon, or evening appointments to fit their schedule.`,
+      answer: `${SALON_NAME} is open every day, 11:00 AM – 9:00 PM. ${naam} residents can book morning, afternoon, or evening appointments to fit their schedule.`,
     },
   ];
 }

@@ -59,7 +59,7 @@ function generateFaqs(service, location, pageSlug) {
     },
     {
       question: `What are Aurora's opening hours for ${shortName} clients?`,
-      answer: `Aurora Beauty Lounge is open Monday–Saturday 8:00 AM–10:00 PM and Sunday 10:00 AM–5:00 PM. ${shortName} residents can ${service.bookingIntent} at a time that suits their schedule.`,
+      answer: `Aurora Beauty Lounge is open every day, 11:00 AM–9:00 PM. ${shortName} residents can ${service.bookingIntent} at a time that suits their schedule.`,
     },
   ];
 }
