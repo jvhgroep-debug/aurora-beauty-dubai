@@ -63,9 +63,9 @@ const schema = [...buildHomepageSchema(), buildHomepageFaqSchema(homepage.faqs)]
     <div class="booking-grid">
       <section id="services" aria-labelledby="treatment-title">
         <h2 id="treatment-title">Treatments</h2>
-        {categories.map((category, index) => (
-          <details class="treatment-group" open={index === 0}>
-            <summary><h3>{category.name}</h3><span>{category.services.length} options</span></summary>
+        {categories.map((category) => (
+          <section class="treatment-group">
+            <div class="treatment-group-heading"><h3>{category.name}</h3><span>{category.services.length} options</span></div>
             <ul class="treatments" aria-label={category.name}>
               {category.services.map((treatment) => (
                 <li>
@@ -78,7 +78,7 @@ const schema = [...buildHomepageSchema(), buildHomepageFaqSchema(homepage.faqs)]
                 </li>
               ))}
             </ul>
-          </details>
+          </section>
         ))}
       </section>
 
@@ -204,16 +204,16 @@ const schema = [...buildHomepageSchema(), buildHomepageFaqSchema(homepage.faqs)]
   h2 { font-size: clamp(2rem, 4vw, 3.05rem); line-height: 1.02; font-weight: 700; margin: 0 0 15px; }
   .select-treatment { border: 1px solid #bda790; border-radius: 7px; color: #51392d; background: transparent; padding: 9px 12px; min-height: 44px; font-size: .875rem; }
   .treatment-group { border-bottom: 1px solid #e7ded1; }
-  .treatment-group summary { cursor: pointer; padding: 14px 10px; }
-  .treatment-group summary:hover { background: #f4ebe0; }
-  .treatment-group summary h3 { display: inline; margin-inline-start: 5px; font-size: 1.075rem; font-weight: 650; }
-  .treatment-group summary span { color: #66554b; margin-inline-start: 10px; font-size: .875rem; }
+  .treatment-group-heading { padding: 14px 0; }
+  .treatment-group-heading h3 { display: inline; font-size: 1.075rem; font-weight: 650; }
+  .treatment-group-heading span { color: #66554b; margin-inline-start: 10px; font-size: .875rem; }
   .treatments { padding: 0; list-style: none; }
-  .treatments li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 13px; padding: 15px 0; border-bottom: 1px solid #e7ded1; }
+  .treatments li { position: relative; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 13px; padding: 15px 0; border-bottom: 1px solid #e7ded1; }
   .treatments h4 { font-size: 1rem; margin: 0 0 3px; font-weight: 650; }
   .treatments span { color: #66554b; font-size: .875rem; }
   .treatments strong { white-space: nowrap; font-size: .875rem; }
   .select-treatment { display: inline-flex; align-items: center; }
+  .select-treatment::after { content: ''; position: absolute; inset: 0; }
   .select-treatment:hover { background: #eee1d3; }
   .booking-panel { background: #f4ebe0; border: 1px solid #e0cdb9; border-radius: 12px; padding: 24px; position: sticky; top: 18px; }
   .booking-panel h2 { font-size: 2.35rem; margin-bottom: 8px; }
