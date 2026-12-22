@@ -1,78 +1,254 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import ServiceGrid from '../components/ServiceGrid.astro';
-import Testimonials from '../components/Testimonials.astro';
-import NearbyAreas from '../components/NearbyAreas.astro';
-import Faq from '../components/Faq.astro';
 import Footer from '../components/Footer.astro';
-import homepage from '/src/data/homepage.json';
-import locaties from '/src/data/locaties.json';
-import services from '/src/data/services.json';
-import testimonials from '/src/data/testimonials.json';
+import Faq from '../components/Faq.astro';
+import homepage from '../data/homepage.json';
+import site from '../data/site.json';
+import services from '../data/services.json';
 import { buildHomepageSchema, buildHomepageFaqSchema } from '../utils/schema';
-import type { Locatie, NearbyLocatie } from '../types';
 
-const locatieMap = new Map(locaties.map((l) => [l.wijkSlug, l]));
-
-const featuredAreas: NearbyLocatie[] = homepage.featuredAreaSlugs
-  .map((slug) => locatieMap.get(slug))
-  .filter((l): l is Locatie => l !== undefined)
-  .map((l) => ({ wijkSlug: l.wijkSlug, naam: l.naam, slug: l.slug }));
-
-const schemaGraph = [
-  ...buildHomepageSchema(),
-  buildHomepageFaqSchema(homepage.faqs),
+const freshaUrl = 'https://www.fresha.com/en-GB/a/aurora-by-tolou-dubai-40-al-meydan-rd-nad-al-sheba-1-al-meydan-road-e02t3oac';
+const featured = [
+  { id: 'deep-cleansing', title: 'Deep cleansing facial', price: 300, duration: '1 hr 30 min', category: 'Facials' },
+  { id: 'brow-shaping', title: 'Brow shaping', price: 40, duration: '20 min', category: 'Lashes & brows' },
+  { id: 'lash-removal', title: 'Lash removal', price: 50, duration: '20 min', category: 'Lashes & brows' },
+  { id: 'blow-dry-long', title: 'Blow dry · long hair', price: 150, duration: '1 hr', category: 'Hair' },
 ];
+const treatments = [
+  ...featured,
+  ...services.map(({ id, title, price }) => ({
+    id, title, price, duration: '',
+    category: id === 'vip-facial' ? 'Facials' : id === 'vip-special' ? 'Nails & packages' : 'Lashes & brows',
+  })),
+  { id: 'nails', title: 'Manicure or pedicure', price: null, duration: '', category: 'Nails & packages' },
+];
+const groups = ['All treatments', 'Hair', 'Nails & packages', 'Lashes & brows', 'Facials'];
+const title = 'Aurora by Tolou | Beauty Salon in Meydan, Dubai';
+const description = 'Browse hair, nail, lash, brow and facial treatments at Aurora by Tolou in Azizi Riviera, Dubai. Open daily 11:00–21:00. Request your appointment on WhatsApp.';
+const phone = site.phone.replace(/\D/g, '');
+const directWhatsApp = 'https://wa.me/' + phone + '?' + new URLSearchParams({text: 'Hello Aurora by Tolou! I would like to request a salon appointment.'});
+const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Aurora by Tolou, Azizi Riviera 40, Shop 10, Meydan, Dubai');
+const schema = [...buildHomepageSchema(), buildHomepageFaqSchema(homepage.faqs)];
 ---
 
-<BaseLayout
-  title={homepage.seoTitle}
-  description={homepage.metaDescription}
-  canonicalUrl="/"
->
-  <Header isSiteHomepage={true} />
-  <main>
-    <Hero
-      h1={homepage.h1}
-      tagline={homepage.heroTagline}
-      heroImage={homepage.heroImage}
-      heroImageAlt={homepage.heroImageAlt}
-      isSiteHomepage={true}
-      subtitle={homepage.heroSubtitle}
-    />
-    <section id="about" class="py-14 md:py-20 bg-aurora-sand/30">
-      <div class="mx-auto max-w-7xl px-4 md:px-8">
-        <div class="max-w-3xl">
-          <p class="section-label mb-2">{homepage.aboutLabel}</p>
-          <h2 class="text-xl md:text-2xl font-semibold uppercase tracking-wider text-aurora-dark mb-6">
-            {homepage.aboutTitle}
-          </h2>
-          <p class="text-aurora-brown/90 leading-relaxed text-base md:text-lg">
-            {homepage.aboutText}
-          </p>
-          <a href="/beautysalon-azizi-riviera/" class="inline-block mt-6 text-sm font-semibold underline underline-offset-4">Visit our Azizi Riviera salon: location, treatments and directions</a>
+<BaseLayout title={title} description={description} canonicalUrl="/">
+  <header class="booking-header">
+    <div class="frame header-inner">
+      <a href="/" class="wordmark" aria-label="Aurora by Tolou homepage">Aurora<span>BY TOLOU</span></a>
+      <nav aria-label="Salon navigation">
+        <a href="#services">Treatments</a>
+        <a href="#visit">Visit</a>
+        <a href="/salon-dubai/">About the salon</a>
+        <a href="/blog/">Journal</a>
+      </nav>
+      <a class="action header-action" href="#booking">Book on WhatsApp</a>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section aria-labelledby="salon-title" class="intro">
+      <div>
+        <p class="location">Azizi Riviera, Meydan · Dubai</p>
+        <h1 id="salon-title">Aurora by Tolou</h1>
+        <p class="lead">Beauty salon for women in Dubai. Explore hair, nails, lashes, brows and facial treatments.</p>
+      </div>
+      <a href="#visit" class="hours">Open daily · 11:00–21:00</a>
+    </section>
+
+    <div class="gallery">
+      <img class="main-photo" src={homepage.heroImage} alt={homepage.heroImageAlt} width="1920" height="1080" fetchpriority="high" />
+      <img src="/images/services/vip-facial.jpg" alt="Facial treatments at Aurora" width="1500" height="1000" />
+      <img src="/images/services/vip-special.jpg" alt="Nails and lashes from the Aurora treatment menu" width="600" height="400" />
+    </div>
+
+    <div class="booking-grid">
+      <section id="services" aria-labelledby="treatment-title">
+        <h2 id="treatment-title">Treatments</h2>
+        <div class="filter-row" aria-label="Filter treatments" hidden data-filters>
+          {groups.map((group, index) => <button type="button" data-filter={group} aria-pressed={index === 0 ? 'true' : 'false'}>{group}</button>)}
         </div>
+        <ul class="treatments" aria-label="Available treatments">
+          {treatments.map((treatment) => (
+            <li data-category={treatment.category}>
+              <div>
+                <h3>{treatment.title}</h3>
+                <span>{[treatment.duration, treatment.category].filter(Boolean).join(' · ')}</span>
+              </div>
+              <strong>{treatment.price === null ? 'Ask for price' : 'AED ' + treatment.price}</strong>
+              <a class="select-treatment" data-treatment={treatment.id} href="#booking" aria-label={'Request ' + treatment.title}>Select</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <aside id="booking" class="booking-panel" aria-labelledby="booking-title">
+        <h2 id="booking-title">Request an appointment</h2>
+        <p>Send your preferred date and time. Aurora will confirm availability on WhatsApp.</p>
+        <form id="salon-request" data-phone={phone} hidden>
+          <label for="salon-service">Treatment</label>
+          <select id="salon-service" name="service" required>
+            <option value="">Choose a treatment</option>
+            {treatments.map((treatment) => <option value={treatment.id}>{treatment.title}</option>)}
+            <option value="advice">Other treatment or advice</option>
+          </select>
+          <div class="date-time">
+            <div><label for="salon-date">Preferred date</label><input id="salon-date" name="date" type="date" required /></div>
+            <div><label for="salon-time">Preferred time</label><select id="salon-time" name="time">
+              <option value="Flexible">I'm flexible</option>
+              {Array.from({length: 20}, (_, index) => {
+                const time = String(11 + Math.floor(index / 2)).padStart(2, '0') + (index % 2 ? ':30' : ':00');
+                return <option value={time}>{time}</option>;
+              })}
+            </select></div>
+          </div>
+          <label for="salon-name">Your name</label>
+          <input id="salon-name" name="name" autocomplete="given-name" maxlength="80" required />
+          <label for="salon-note">Notes <span>(optional)</span></label>
+          <textarea id="salon-note" name="note" rows="2" maxlength="400"></textarea>
+          <button class="action submit" type="submit">Continue to WhatsApp</button>
+        </form>
+        <a class="direct-link" href={directWhatsApp}>Message the salon directly</a>
+      </aside>
+    </div>
+
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <span id="about"></span>
+      <div>
+        <h2 id="visit-title">Visit Aurora</h2>
+        <p>Azizi Riviera 40, Shop 10, Meydan, Dubai</p>
+        <p>Every day, 11:00–21:00 Dubai time</p>
+        <a href={mapsUrl}>Get directions</a>
+      </div>
+      <div>
+        <h2>Meet your stylist</h2>
+        <p>Tolou</p>
+        <a href="/salon-dubai/">Explore the salon</a>
+      </div>
+      <div id="testimonials">
+        <h2>Client reviews</h2>
+        <p>Read reviews from Aurora clients on Fresha.</p>
+        <a href={freshaUrl + '#reviews'}>Read Fresha reviews</a>
       </div>
     </section>
-    <ServiceGrid
-      services={services}
-      sectionTitle={homepage.sectionTitle}
-      intro={homepage.intro}
-    />
-    <Testimonials
-      testimonials={testimonials}
-      locatieNaam="Dubai"
-    />
-    <Faq faqs={homepage.faqs} locatieNaam="Dubai" faqTitle="Luxury Beauty Salon FAQ — Dubai" />
-    <NearbyAreas nearby={featuredAreas} />
-    <section class="py-14 bg-aurora-sand/30" aria-labelledby="journal-heading">
-      <div class="mx-auto max-w-7xl px-4 md:px-8"><p class="section-label mb-3">The Aurora Journal</p><h2 id="journal-heading" class="mb-5 text-2xl font-semibold">Plan your first salon visit</h2><p class="mb-5 max-w-2xl leading-relaxed">Explore our practical booking checklist for a visit to Aurora in Azizi Riviera, Meydan.</p><a class="font-semibold underline underline-offset-4" href="/blog/first-beauty-salon-visit-azizi-riviera-checklist/">Read the first-visit checklist →</a><p class="mt-4"><a href="/blog/manicure-pedicure-meydan-reference-photo-brief/" class="underline underline-offset-4">Choosing nail reference photos? Prepare a clear manicure and pedicure brief →</a></p><p class="mt-4"><a href="/blog/lash-extension-style-names-meydan-booking-guide/" class="underline underline-offset-4">Unsure which lash appointment to choose? Prepare a clear style brief →</a></p><p class="mt-4"><a href="/blog/salon-visit-with-friend-meydan-two-appointments/" class="underline underline-offset-4">Visiting with a friend? Prepare two individual appointment requests →</a></p><p class="mt-4"><a href="/blog/change-salon-appointment-meydan-confirmation-checklist/" class="underline underline-offset-4">Need to change an appointment? Keep the original and requested details clear →</a></p><p class="mt-4"><a href="/blog/booking-aurora-from-abroad-dubai-time-date/" class="underline underline-offset-4">Booking before a Dubai trip? Confirm the local appointment date and time →</a></p><p class="mt-4"><a href="/blog/vip-facial-or-vip-special-aurora-service-names/" class="underline underline-offset-4">VIP Facial or VIP Special? Check the full service name before booking</a></p><p class="mt-4"><a href="/blog/" class="underline underline-offset-4">Explore the Aurora Journal</a></p></div>
-    </section>
+    <Faq faqs={homepage.faqs} locatieNaam="Dubai" faqTitle="Questions about visiting Aurora" />
   </main>
+
   <Footer isSiteHomepage={true} />
 </BaseLayout>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
-<script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+<script>
+  const form = document.querySelector<HTMLFormElement>('#salon-request');
+  const service = document.querySelector<HTMLSelectElement>('#salon-service');
+  const date = document.querySelector<HTMLInputElement>('#salon-date');
+  if (form && service && date) {
+    const parts = new Intl.DateTimeFormat('en', {timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts();
+    const part = (type: string) => parts.find((entry) => entry.type === type)?.value;
+    date.min = part('year') + '-' + part('month') + '-' + part('day');
+    form.hidden = false;
+    document.querySelectorAll<HTMLAnchorElement>('[data-treatment]').forEach((link) => {
+      link.addEventListener('click', () => {
+        service.value = link.dataset.treatment ?? '';
+        service.focus({preventScroll: true});
+      });
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      if (!name) {
+        document.querySelector<HTMLInputElement>('#salon-name')?.focus();
+        return;
+      }
+      const notes = String(data.get('note') ?? '').trim();
+      const message = [
+        'Hello Aurora by Tolou! I would like to request an appointment.',
+        'Treatment: ' + service.selectedOptions[0].textContent?.trim(),
+        'Preferred date: ' + data.get('date'),
+        'Preferred time (Dubai): ' + data.get('time'),
+        'Name: ' + name,
+        ...(notes ? ['Notes: ' + notes] : []),
+        'Please confirm your availability. Request via aurorasalondubai.com.',
+      ].join('\n');
+      window.location.assign('https://wa.me/' + form.dataset.phone + '?' + new URLSearchParams({text: message}));
+    });
+  }
+  const filters = document.querySelector<HTMLElement>('[data-filters]');
+  if (filters) {
+    filters.hidden = false;
+    const buttons = filters.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const rows = document.querySelectorAll<HTMLElement>('[data-category]');
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      rows.forEach((row) => {
+        row.hidden = button.dataset.filter !== 'All treatments' && button.dataset.filter !== row.dataset.category;
+      });
+    }));
+  }
+</script>
 
+<style>
+  .frame { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+  .booking-header { border-bottom: 1px solid #e7ded1; background: #fdf9f3; }
+  .header-inner { min-height: 77px; display: flex; gap: 20px; align-items: center; justify-content: space-between; }
+  .wordmark, h1, h2 { font-family: 'Cormorant Garamond', Georgia, serif; color: #30251f; }
+  .wordmark { font-size: 40px; font-weight: 700; line-height: .8; }
+  .wordmark span { display: block; margin-top: 9px; letter-spacing: .26em; font: 600 10px Montserrat, sans-serif; }
+  nav { display: flex; flex-wrap: wrap; gap: clamp(12px, 3vw, 36px); font-size: .9rem; color: #4d3930; }
+  nav a:hover, .direct-link:hover { text-decoration: underline; }
+  .action { display: inline-flex; justify-content: center; align-items: center; color: #fff8ef; background: #543429; text-align: center; padding: 12px 19px; border: 1px solid #543429; border-radius: 7px; font-size: .875rem; font-weight: 600; min-height: 44px; }
+  .action:hover { background: #39231c; }
+  .intro { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: 40px 0 24px; }
+  .location { color: #664d40; font-weight: 600; font-size: .9rem; }
+  h1 { font-size: clamp(3.25rem, 7vw, 6.15rem); font-weight: 600; line-height: .95; margin: 10px 0 14px; }
+  .lead { color: #51433b; max-width: 650px; }
+  .hours { display: inline-block; background: #efe5d8; border-radius: 6px; padding: 9px 12px; color: #49342a; font-size: .875rem; flex-shrink: 0; }
+  .gallery { border-radius: 12px; overflow: hidden; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / 2.1fr 1fr; gap: 7px; height: clamp(280px, 38vw, 466px); }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; }
+  .main-photo { grid-row: span 2; }
+  .booking-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 360px); gap: clamp(24px, 5vw, 64px); margin: 48px 0; align-items: start; }
+  h2 { font-size: clamp(2rem, 4vw, 3.05rem); line-height: 1.02; font-weight: 700; margin: 0 0 15px; }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 15px; }
+  .filter-row button, .select-treatment { border: 1px solid #bda790; border-radius: 7px; color: #51392d; background: transparent; padding: 9px 12px; min-height: 44px; font-size: .875rem; }
+  .filter-row button[aria-pressed="true"] { background: #eee1d3; border-color: #6f5140; font-weight: 600; }
+  .treatments { padding: 0; list-style: none; }
+  .treatments li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 13px; padding: 15px 0; border-bottom: 1px solid #e7ded1; }
+  .treatments h3 { font-size: 1rem; margin: 0 0 3px; font-weight: 650; }
+  .treatments span { color: #66554b; font-size: .875rem; }
+  .treatments strong { white-space: nowrap; font-size: .875rem; }
+  .select-treatment { display: inline-flex; align-items: center; }
+  .select-treatment:hover { background: #eee1d3; }
+  .booking-panel { background: #f4ebe0; border: 1px solid #e0cdb9; border-radius: 12px; padding: 24px; position: sticky; top: 18px; }
+  .booking-panel h2 { font-size: 2.35rem; margin-bottom: 8px; }
+  .booking-panel p { font-size: .95rem; color: #534137; margin-bottom: 16px; }
+  .booking-panel label { display: block; font-weight: 650; font-size: .9rem; margin: 12px 0 4px; }
+  .booking-panel label span { font-weight: 400; }
+  .booking-panel :is(input,select,textarea) { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #b9a38e; padding: 7px; border-radius: 6px; background: #fffdf8; font-size: 1rem; color: #322721; }
+  .date-time { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 9px; }
+  .submit { width: 100%; margin-top: 14px; background: #196447; border-color: #196447; }
+  .submit:hover { background: #114b35; }
+  .direct-link, .visit a { display: inline-block; padding-block: 9px; text-decoration: underline; text-underline-offset: 3px; }
+  .direct-link { font-size: .875rem; margin-top: 5px; }
+  .visit { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 20px; border-block: 1px solid #e7ded1; padding: 32px 0; }
+  .visit > span { position: absolute; }
+  .visit h2 { font-size: 2rem; }
+  [hidden] { display: none !important; }
+  :is(a, button, input, select, textarea):focus-visible { outline: 2px solid #8a5d36; outline-offset: 3px; }
+  @media (max-width: 780px) {
+    .header-inner { flex-wrap: wrap; padding: 14px 0; }
+    nav { width: 100%; order: 3; }
+    .intro { display: block; padding-top: 27px; }
+    .hours { margin-top: 13px; }
+    .gallery { height: 300px; }
+    .booking-grid { grid-template-columns: 1fr; gap: 25px; margin-block: 30px; }
+    .booking-panel { position: static; }
+    .visit { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 450px) {
+    .frame { width: calc(100% - 28px); }
+    .gallery { height: 240px; }
+    .treatments li { gap: 8px; }
+    .select-treatment { padding-inline: 9px; }
+  }
+</style>

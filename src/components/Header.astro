@@ -34,8 +34,6 @@ const homeUrl = isSiteHomepage ? '/' : `/${site.homeBaseSlug}/`;
     <div class="flex items-center gap-4">
       <a
         href={site.bookingUrl}
-        target="_blank"
-        rel="noopener noreferrer"
         class="hidden sm:inline-flex items-center gap-2 rounded-full bg-white border border-aurora-sand px-5 py-2 text-xs font-semibold uppercase tracking-wider text-aurora-dark shadow-sm hover:shadow transition-shadow"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -49,7 +47,7 @@ const homeUrl = isSiteHomepage ? '/' : `/${site.homeBaseSlug}/`;
     <a href={`/${site.homeBaseSlug}/`}>Salon location</a>
     <a href="#services">Treatments &amp; prices</a>
     <a href="/blog/">Journal</a>
-    <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer">Book appointment ↗</a>
+    <a href={site.bookingUrl}>Book appointment ↗</a>
   </nav>
   {isSiteHomepage && (
     <div class="bg-aurora-dark py-1.5 text-center">

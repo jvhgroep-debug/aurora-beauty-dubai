@@ -10,7 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
 const publicDir = path.join(rootDir, 'public');
 const dataDir = path.join(rootDir, 'src', 'data');
-const BOOKING_URL = 'https://www.aurorasalon.info/booking';
+const BOOKING_URL = 'https://aurorasalondubai.com/#booking';
 const SALON_ADDRESS = 'Azizi Riviera 40, Shop 10, Meydan, Dubai';
 
 const wijkMap = new Map(wijken.map((w) => [w.wijkSlug, w]));

@@ -1,4 +1,4 @@
-const BOOKING_URL = 'https://www.aurorasalon.info/booking';
+const BOOKING_URL = 'https://aurorasalondubai.com/#booking';
 const SALON_ADDRESS = 'Azizi Riviera 40, Shop 10, Meydan, Dubai, UAE';
 const SALON_NAME = 'Aurora Beauty Lounge';
 
@@ -23,7 +23,7 @@ export function generateFaqs(wijk, isHomeBase) {
       },
       {
         question: 'How do I book an appointment at Aurora Beauty Lounge?',
-        answer: `You can book online anytime at ${BOOKING_URL}. Choose your preferred treatment, select an available time slot, and confirm your appointment in minutes. You can also call us at +971 503181009 or message us on WhatsApp.`,
+        answer: `You can book online anytime at ${BOOKING_URL}. Choose a treatment and preferred time, then send your request on WhatsApp for the salon to confirm. You can also call us at +971 503181009 or message us on WhatsApp.`,
       },
       {
         question: 'What are the opening hours of Aurora Beauty Lounge?',

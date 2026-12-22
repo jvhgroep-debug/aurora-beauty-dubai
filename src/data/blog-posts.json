@@ -43,7 +43,7 @@
           "Use Aurora’s existing online booking page to explore the available appointments. Review the service name, appointment date and time, and the price displayed for your selection before confirming. If any detail is unclear, contact the salon rather than relying on an older screenshot or a previous visit.",
           "Keep your booking confirmation and check the provider’s current change or cancellation terms. An enquiry is not automatically a confirmed appointment. If you have only sent a WhatsApp question, wait for the team to confirm the arrangements before planning your journey."
         ],
-        "href": "https://www.aurorasalon.info/booking",
+        "href": "https://aurorasalondubai.com/#booking",
         "label": "Check appointments on Aurora’s booking page"
       },
       {
@@ -113,7 +113,7 @@
           "Use the existing Aurora booking page to check the service options and available appointment details. Review the selected date, time, service and displayed total before confirming. Keep the booking confirmation and check the current change or cancellation terms shown by the provider.",
           "For the journey, use the full salon address: Azizi Riviera 40, Shop 10, Meydan. If you need help finding the entrance or have a practical arrival question, contact the team before leaving. A WhatsApp enquiry starts a conversation; wait for confirmation of the appointment arrangements before travelling."
         ],
-        "href": "https://www.aurorasalon.info/booking",
+        "href": "https://aurorasalondubai.com/#booking",
         "label": "Check Aurora’s booking page"
       },
       {
@@ -180,7 +180,7 @@
           "Once the service choice is clear, check the name and current total on Aurora’s existing booking page. Ask how much time to set aside for the agreed appointment and request preparation and aftercare instructions for that service. Avoid relying on the timing or instructions from an unrelated lash treatment.",
           "If you have also discussed another service, confirm whether it requires its own appointment. Keep any agreed change with your booking confirmation so the team and guest are referring to the same plan. A WhatsApp conversation is an enquiry until the appointment details are confirmed."
         ],
-        "href": "https://www.aurorasalon.info/booking",
+        "href": "https://aurorasalondubai.com/#booking",
         "label": "Review Aurora’s appointment options"
       },
       {
@@ -255,7 +255,7 @@
           "Check that the booking names the agreed combination and any separately discussed work. Review the current total, date, start time and provider’s change or cancellation terms on the existing booking page. Ask the team to resolve anything that differs from your enquiry before you confirm.",
           "For an efficient message, use this outline: “I would like to discuss the VIP Special on [preferred date]. Hands: [request and existing work]. Feet: [request and existing work]. Lashes: [new or existing set]. I need to leave by [time, if relevant]. Which appointment should I book?” Replace the brackets with your details; this is a planning example, not a customer case."
         ],
-        "href": "https://www.aurorasalon.info/booking",
+        "href": "https://aurorasalondubai.com/#booking",
         "label": "Review Aurora’s current booking options"
       },
       {
@@ -322,7 +322,7 @@
           "Tell the team if you are considering a visit before work, travel or an event. Ask how much appointment time to allow and whether any preparation or follow-up instructions affect those plans. Avoid promising yourself a particular treatment result or building a tight timetable around an assumed duration.",
           "Before confirming, review the selected service, date, time and current total on the booking page. Check the provider’s change and cancellation terms and keep the confirmation. A WhatsApp enquiry is a conversation about an appointment; it is not itself a reserved slot."
         ],
-        "href": "https://www.aurorasalon.info/booking",
+        "href": "https://aurorasalondubai.com/#booking",
         "label": "Check the current appointment options"
       },
       {
@@ -398,7 +398,7 @@
           "Once your request is understood, ask which named appointment to choose, how much time to allow and what the current total includes. Say if you have a firm departure time. Let the salon confirm whether the proposed work fits rather than treating a picture as enough information to estimate the visit.",
           "Request preparation and aftercare instructions for the exact service the team agrees with you. Raise product questions or previous reactions directly before booking. This article does not assess suitability or promise a treatment result. Review the provider’s current booking and cancellation terms before confirming."
         ],
-        "href": "https://www.aurorasalon.info/booking",
+        "href": "https://aurorasalondubai.com/#booking",
         "label": "Review Aurora’s booking options"
       },
       {
@@ -488,7 +488,7 @@
           "Give your preferred date and say if you have a firm departure time. Ask how much time to keep free for the appointment, including the discussion at the start. If you also want nails or brows, mention that separately and have the booking arrangements confirmed.",
           "Review the service, current total, date, start time and provider’s change or cancellation terms on Aurora’s existing booking page. A WhatsApp enquiry helps clarify the choice; wait for the appointment details to be confirmed before arranging your visit."
         ],
-        "href": "https://www.aurorasalon.info/booking",
+        "href": "https://aurorasalondubai.com/#booking",
         "label": "Review Aurora’s current appointment options"
       },
       {
@@ -585,7 +585,7 @@
           "For each person, check the service name, date, start time, current total and any preparation instructions. Ask how the two requests should be entered through the existing booking route. Do not assume that one confirmation or a message saying “there will be two of us” reserves a second appointment.",
           "If one of the service choices changes, ask whether that affects either appointment’s timing. Review the provider’s current change and cancellation terms before confirming. This guide does not add a group package, paired discount or special booking policy."
         ],
-        "href": "https://www.aurorasalon.info/booking",
+        "href": "https://aurorasalondubai.com/#booking",
         "label": "Review Aurora’s current booking options"
       },
       {
@@ -617,7 +617,7 @@
       "src/data/site.json",
       "src/data/blog-posts.json",
       "https://aurorasalondubai.com/beautysalon-azizi-riviera/",
-      "https://www.aurorasalon.info/booking"
+      "https://aurorasalondubai.com/#booking"
     ],
     "publicVerifiedAt": "2026-11-06T03:09:09.469100+04:00",
     "deploymentCommit": "4cec77f554ff0c817204012fe3d438403e795a4f",
@@ -657,7 +657,7 @@
           "Open your original confirmation and note the name used for the booking, the exact service, date and start time. Keep any booking reference with those details. If you only sent a question and never received confirmation, describe it as an enquiry rather than an existing appointment.",
           "Check the confirmation and the booking provider’s current instructions for changes or cancellation. Follow the route shown for your booking. If the instructions are unclear, use Aurora’s existing contact route to ask how to proceed; this guide does not establish a notice period, fee or entitlement to a change."
         ],
-        "href": "https://www.aurorasalon.info/booking",
+        "href": "https://aurorasalondubai.com/#booking",
         "label": "Open Aurora’s existing booking route"
       },
       {
@@ -700,7 +700,7 @@
       "src/data/site.json",
       "src/data/services.json",
       "https://aurorasalondubai.com/beautysalon-azizi-riviera/",
-      "https://www.aurorasalon.info/booking"
+      "https://aurorasalondubai.com/#booking"
     ],
     "overlapReview": "All8 existing blogs and generated service/location source compared; live blog overview and home salon page read9November. Existing guides cover choosing/preparing services and two-person bookings. This guide addresses changing an already confirmed appointment, with a before/after record and final-confirmation check. No invented change policy, fee, deadline or available time.",
     "priorPublicationCheck": {
@@ -768,7 +768,7 @@
           "Open Aurora’s existing booking page and check any date or time-zone information displayed with the appointment. Do not assume that a number shown on screen is in your home time zone, or that the system has converted it. If the screen or confirmation is unclear, ask which local salon time it represents before confirming.",
           "Review the named service and current total with the date and time. Choosing a service is a separate decision from converting a time; a facial, lash appointment and manicure enquiry should not be treated as interchangeable bookings."
         ],
-        "href": "https://www.aurorasalon.info/booking",
+        "href": "https://aurorasalondubai.com/#booking",
         "label": "Review Aurora’s existing booking page"
       },
       {
@@ -862,7 +862,7 @@
           "If you intend to cover the cost, ask Aurora how that can be arranged and what the guest needs to know. Check the current service total and any terms shown through the existing booking route. This guide does not establish a gift voucher, transferable booking, prepayment arrangement or special rate.",
           "Keep the service decision separate from the payment question. Have any unresolved detail answered before telling the guest that the visit has been arranged. If the appointment depends on a particular arrangement, explain that clearly to the salon rather than treating it as already accepted."
         ],
-        "href": "https://www.aurorasalon.info/booking",
+        "href": "https://aurorasalondubai.com/#booking",
         "label": "Use Aurora’s existing booking page"
       },
       {
@@ -977,7 +977,7 @@
           "“I would like to discuss [named service] at Azizi Riviera 40, Shop 10. I need [specific practical requirement]. Which entrance should I use, are there any steps or thresholds on the route to the service area, and what setup does this appointment require? I also need to confirm [one other essential arrangement].”",
           "Use Aurora’s existing WhatsApp questions button or call the salon. Keep the answer with your appointment details, then use the existing booking route once the arrangements you need are clear. If a required detail is still unknown, resolve it before reserving or travelling. You can prepare your requirements and questions; Aurora must confirm the actual route and appointment arrangements."
         ],
-        "href": "https://www.aurorasalon.info/booking",
+        "href": "https://aurorasalondubai.com/#booking",
         "label": "Open Aurora’s existing booking page"
       }
     ],
@@ -1111,7 +1111,7 @@
       "overview": "13 articles, new guide present",
       "home": "Direct new Journal context link present",
       "sitemap": "sitemap-0.xml exact canonical URL present",
-      "whatsapp": "Existing questions window opened/closed, original971503181009 and treatment choices retained. Existing https://www.aurorasalon.info/booking retained. No bookings, requests or messages."
+      "whatsapp": "Existing questions window opened/closed, original971503181009 and treatment choices retained. Existing https://aurorasalondubai.com/#booking retained. No bookings, requests or messages."
     }
   },
   {

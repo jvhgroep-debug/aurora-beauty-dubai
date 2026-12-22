@@ -218,8 +218,8 @@ export function buildHomepageSchema() {
   ];
 }
 
-export function buildHomepageFaqSchema(faqs: { question: string; answer: string }[]) {
-  const homepageUrl = `${SITE_URL}/`;
+export function buildHomepageFaqSchema(faqs: { question: string; answer: string }[], path = '/') {
+  const homepageUrl = new URL(path, SITE_URL).href;
 
   return {
     '@context': 'https://schema.org',
