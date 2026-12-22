@@ -1,0 +1,573 @@
+[
+  {
+    "name": "Packages",
+    "services": [
+      {
+        "title": "VIP Special",
+        "minutes": 120,
+        "price": 499
+      },
+      {
+        "title": "Full Combo (lashes + brows)",
+        "minutes": 45,
+        "price": 350
+      }
+    ]
+  },
+  {
+    "name": "Nails",
+    "services": [
+      {
+        "title": "Classic manicure + pedicure",
+        "minutes": 60,
+        "price": 150
+      },
+      {
+        "title": "Russian manicure + pedicure",
+        "minutes": 90,
+        "price": 200
+      },
+      {
+        "title": "Russian manicure",
+        "minutes": 50,
+        "price": 100
+      },
+      {
+        "title": "Russian manicure + gel polish",
+        "minutes": 90,
+        "price": 150
+      },
+      {
+        "title": "Russian hard gel manicure",
+        "minutes": 105,
+        "price": 190
+      },
+      {
+        "title": "Manicure with gel extensions and polish",
+        "minutes": 120,
+        "price": 270
+      },
+      {
+        "title": "Russian rubber base manicure",
+        "minutes": 75,
+        "price": 160
+      },
+      {
+        "title": "Gel nail colour",
+        "minutes": 30,
+        "price": 80
+      },
+      {
+        "title": "French nails",
+        "minutes": 30,
+        "price": 30
+      },
+      {
+        "title": "Chrome nails",
+        "minutes": 15,
+        "price": 30
+      },
+      {
+        "title": "Ombré nails",
+        "minutes": 15,
+        "price": 50
+      },
+      {
+        "title": "Nail art (per nail)",
+        "minutes": 5,
+        "price": 10
+      },
+      {
+        "title": "Gel extensions removal",
+        "minutes": 15,
+        "price": 50
+      },
+      {
+        "title": "Russian pedicure",
+        "minutes": 30,
+        "price": 100
+      },
+      {
+        "title": "Russian pedicure with gel polish",
+        "minutes": 45,
+        "price": 120
+      },
+      {
+        "title": "Russian hard gel pedicure",
+        "minutes": 60,
+        "price": 175
+      },
+      {
+        "title": "Russian pedicure with gel extensions and polish",
+        "minutes": 90,
+        "price": 200
+      },
+      {
+        "title": "Gold hand treatment",
+        "minutes": 60,
+        "price": 150
+      },
+      {
+        "title": "Foot massage",
+        "minutes": 15,
+        "price": 50
+      },
+      {
+        "title": "Callus removal",
+        "minutes": 30,
+        "price": 70
+      },
+      {
+        "title": "Pedi Heel spa pedicure",
+        "minutes": 60,
+        "price": 130
+      }
+    ]
+  },
+  {
+    "name": "Lashes & brows",
+    "services": [
+      {
+        "title": "Classic lash extensions (full set)",
+        "minutes": 60,
+        "price": 185
+      },
+      {
+        "title": "Volume lash extension infill",
+        "minutes": 80,
+        "price": 220
+      },
+      {
+        "title": "Mega volume extensions",
+        "minutes": 105,
+        "price": 285
+      },
+      {
+        "title": "Wispy lash extensions",
+        "minutes": 90,
+        "price": 300
+      },
+      {
+        "title": "L/M curl lash extensions",
+        "minutes": 105,
+        "price": 315
+      },
+      {
+        "title": "Kim Kardashian (K.K.) style",
+        "minutes": 105,
+        "price": 330
+      },
+      {
+        "title": "Brown volume lashes",
+        "minutes": 90,
+        "price": 250
+      },
+      {
+        "title": "Brown K.K. style",
+        "minutes": 110,
+        "price": 350
+      },
+      {
+        "title": "Classic lash refill",
+        "minutes": 60,
+        "price": 150
+      },
+      {
+        "title": "Volume lash refill",
+        "minutes": 80,
+        "price": 180
+      },
+      {
+        "title": "Mega volume lash refill",
+        "minutes": 100,
+        "price": 280
+      },
+      {
+        "title": "Other lash extension refill",
+        "minutes": 75,
+        "price": 240
+      },
+      {
+        "title": "Lash lift and lamination",
+        "minutes": 45,
+        "price": 200
+      },
+      {
+        "title": "Eyebrow lamination",
+        "minutes": 45,
+        "price": 200
+      },
+      {
+        "title": "Lash tint",
+        "minutes": 30,
+        "price": 70
+      },
+      {
+        "title": "Eyebrow tint",
+        "minutes": 30,
+        "price": 70
+      },
+      {
+        "title": "Lash removal",
+        "minutes": 20,
+        "price": 50
+      }
+    ]
+  },
+  {
+    "name": "Hair & styling",
+    "services": [
+      {
+        "title": "Natural human hair extensions (per strand)",
+        "minutes": 60,
+        "price": 18,
+        "from": true
+      },
+      {
+        "title": "Individual keratin-bond extension installation (per strand)",
+        "minutes": 60,
+        "price": 6
+      },
+      {
+        "title": "Individual hair extension removal (per strand)",
+        "minutes": 60,
+        "price": 3
+      },
+      {
+        "title": "Tape extension removal (per pack)",
+        "minutes": 60,
+        "price": 100
+      },
+      {
+        "title": "Blow dry (short hair)",
+        "minutes": 30,
+        "price": 100
+      },
+      {
+        "title": "Blow dry (medium hair)",
+        "minutes": 40,
+        "price": 130
+      },
+      {
+        "title": "Blow dry (long hair)",
+        "minutes": 60,
+        "price": 150
+      },
+      {
+        "title": "Wavy blow dry (short hair)",
+        "minutes": 35,
+        "price": 120
+      },
+      {
+        "title": "Wavy blow dry (medium hair)",
+        "minutes": 40,
+        "price": 150
+      },
+      {
+        "title": "Wavy blow dry (long hair)",
+        "minutes": 60,
+        "price": 170
+      },
+      {
+        "title": "Standard haircut",
+        "minutes": 30,
+        "price": 120
+      },
+      {
+        "title": "Designed haircut",
+        "minutes": 60,
+        "price": 200
+      },
+      {
+        "title": "Hair trim",
+        "minutes": 5,
+        "price": 100
+      },
+      {
+        "title": "Kids’ haircut (up to 9 years)",
+        "minutes": 60,
+        "price": 85
+      },
+      {
+        "title": "Root colour",
+        "minutes": 60,
+        "price": 250
+      },
+      {
+        "title": "Root colour with toner",
+        "minutes": 105,
+        "price": 350
+      },
+      {
+        "title": "Toner",
+        "minutes": 60,
+        "price": 200
+      },
+      {
+        "title": "Full hair colour (short hair)",
+        "minutes": 95,
+        "price": 260
+      },
+      {
+        "title": "Full hair colour (medium hair)",
+        "minutes": 120,
+        "price": 360
+      },
+      {
+        "title": "Full hair colour (long hair)",
+        "minutes": 135,
+        "price": 450
+      },
+      {
+        "title": "Highlights (short hair)",
+        "minutes": 120,
+        "price": 450
+      },
+      {
+        "title": "Highlights (medium hair)",
+        "minutes": 165,
+        "price": 550
+      },
+      {
+        "title": "Highlights (long hair)",
+        "minutes": 210,
+        "price": 650
+      },
+      {
+        "title": "Ombré & balayage (short hair)",
+        "minutes": 105,
+        "price": 400
+      },
+      {
+        "title": "Ombré & balayage (medium hair)",
+        "minutes": 150,
+        "price": 500
+      },
+      {
+        "title": "Ombré & balayage (long hair)",
+        "minutes": 180,
+        "price": 600
+      },
+      {
+        "title": "Keratin treatment (short hair)",
+        "minutes": 120,
+        "price": 300
+      },
+      {
+        "title": "Keratin treatment (medium hair)",
+        "minutes": 165,
+        "price": 400
+      },
+      {
+        "title": "Keratin treatment (long hair)",
+        "minutes": 225,
+        "price": 500
+      },
+      {
+        "title": "Protein therapy (short hair)",
+        "minutes": 105,
+        "price": 300
+      },
+      {
+        "title": "Protein therapy (medium hair)",
+        "minutes": 135,
+        "price": 400
+      },
+      {
+        "title": "Protein therapy (long hair)",
+        "minutes": 165,
+        "price": 500
+      },
+      {
+        "title": "Hair treatment (short hair)",
+        "minutes": 90,
+        "price": 350
+      },
+      {
+        "title": "Hair treatment (medium hair)",
+        "minutes": 120,
+        "price": 450
+      },
+      {
+        "title": "Hair treatment (long hair)",
+        "minutes": 150,
+        "price": 550
+      },
+      {
+        "title": "Deep scalp cleansing",
+        "minutes": 60,
+        "price": 380
+      },
+      {
+        "title": "Half chignon",
+        "minutes": 60,
+        "price": 400
+      },
+      {
+        "title": "Full chignon",
+        "minutes": 60,
+        "price": 500
+      },
+      {
+        "title": "Hair wash",
+        "minutes": 15,
+        "price": 70
+      }
+    ]
+  },
+  {
+    "name": "Facials & skincare",
+    "services": [
+      {
+        "title": "Aurora Glow Package",
+        "minutes": 60,
+        "price": 878
+      },
+      {
+        "title": "VIP Facial",
+        "minutes": 120,
+        "price": 450
+      },
+      {
+        "title": "Deluxe Hydrafacial",
+        "minutes": 105,
+        "price": 400
+      },
+      {
+        "title": "Anti-acne therapy",
+        "minutes": 90,
+        "price": 380
+      },
+      {
+        "title": "Deep skin hydration",
+        "minutes": 115,
+        "price": 440
+      },
+      {
+        "title": "Brightening facial",
+        "minutes": 105,
+        "price": 400
+      },
+      {
+        "title": "Deep cleansing facial",
+        "minutes": 90,
+        "price": 330
+      },
+      {
+        "title": "Facial microneedling",
+        "minutes": 60,
+        "price": 570
+      }
+    ]
+  },
+  {
+    "name": "Waxing",
+    "services": [
+      {
+        "title": "Full body wax",
+        "minutes": 60,
+        "price": 420
+      },
+      {
+        "title": "Full face Lycon wax",
+        "minutes": 60,
+        "price": 150
+      },
+      {
+        "title": "Full bikini Lycon wax",
+        "minutes": 60,
+        "price": 210
+      },
+      {
+        "title": "Standard bikini wax",
+        "minutes": 60,
+        "price": 180
+      },
+      {
+        "title": "Underarm & bikini Lycon wax",
+        "minutes": 60,
+        "price": 260
+      },
+      {
+        "title": "Full legs & full arms wax",
+        "minutes": 60,
+        "price": 240
+      },
+      {
+        "title": "Full legs Lycon wax",
+        "minutes": 60,
+        "price": 120
+      },
+      {
+        "title": "Full hands Lycon wax",
+        "minutes": 60,
+        "price": 105
+      },
+      {
+        "title": "Half legs & half arms wax",
+        "minutes": 60,
+        "price": 175
+      },
+      {
+        "title": "Nose waxing",
+        "minutes": 60,
+        "price": 65
+      },
+      {
+        "title": "Upper lip & eyebrows wax",
+        "minutes": 60,
+        "price": 70
+      },
+      {
+        "title": "Eyebrow wax",
+        "minutes": 15,
+        "price": 50
+      }
+    ]
+  },
+  {
+    "name": "Massage",
+    "services": [
+      {
+        "title": "Face lifting and collagen massage",
+        "minutes": 60,
+        "price": 200
+      },
+      {
+        "title": "Half-leg massage",
+        "minutes": 30,
+        "price": 80
+      },
+      {
+        "title": "Half-leg massage",
+        "minutes": 60,
+        "price": 160
+      },
+      {
+        "title": "Neck and shoulder massage",
+        "minutes": 30,
+        "price": 80
+      },
+      {
+        "title": "Neck and shoulder massage",
+        "minutes": 45,
+        "price": 110
+      },
+      {
+        "title": "Neck and shoulder massage",
+        "minutes": 60,
+        "price": 150
+      },
+      {
+        "title": "Head massage with wash and dry",
+        "minutes": 30,
+        "price": 110
+      },
+      {
+        "title": "Head massage with wash and dry",
+        "minutes": 60,
+        "price": 180
+      }
+    ]
+  }
+]

@@ -4,27 +4,26 @@ import Footer from '../components/Footer.astro';
 import Faq from '../components/Faq.astro';
 import homepage from '../data/homepage.json';
 import site from '../data/site.json';
-import services from '../data/services.json';
+import catalog from '../data/booking-services.json';
 import { buildHomepageSchema, buildHomepageFaqSchema } from '../utils/schema';
 
 const freshaUrl = 'https://www.fresha.com/en-GB/a/aurora-by-tolou-dubai-40-al-meydan-rd-nad-al-sheba-1-al-meydan-road-e02t3oac';
-const featured = [
-  { id: 'deep-cleansing', title: 'Deep cleansing facial', price: 300, duration: '1 hr 30 min', category: 'Facials' },
-  { id: 'brow-shaping', title: 'Brow shaping', price: 40, duration: '20 min', category: 'Lashes & brows' },
-  { id: 'lash-removal', title: 'Lash removal', price: 50, duration: '20 min', category: 'Lashes & brows' },
-  { id: 'blow-dry-long', title: 'Blow dry · long hair', price: 150, duration: '1 hr', category: 'Hair' },
-];
-const treatments = [
-  ...featured,
-  ...services.map(({ id, title, price }) => ({
-    id, title, price, duration: '',
-    category: id === 'vip-facial' ? 'Facials' : id === 'vip-special' ? 'Nails & packages' : 'Lashes & brows',
+const formatDuration = (minutes: number) => {
+  const hours = Math.floor(minutes / 60);
+  const remaining = minutes % 60;
+  return [hours ? hours + ' hr' : '', remaining ? remaining + ' min' : ''].filter(Boolean).join(' ');
+};
+const categories = catalog.map((category, categoryIndex) => ({
+  name: category.name,
+  services: category.services.map((service, index) => ({
+    ...service,
+    id: categoryIndex + '-' + index,
+    duration: formatDuration(service.minutes),
+    label: service.title + ' · ' + formatDuration(service.minutes),
   })),
-  { id: 'nails', title: 'Manicure or pedicure', price: null, duration: '', category: 'Nails & packages' },
-];
-const groups = ['All treatments', 'Hair', 'Nails & packages', 'Lashes & brows', 'Facials'];
+}));
 const title = 'Aurora by Tolou | Beauty Salon in Meydan, Dubai';
-const description = 'Browse hair, nail, lash, brow and facial treatments at Aurora by Tolou in Azizi Riviera, Dubai. Open daily 11:00–21:00. Request your appointment on WhatsApp.';
+const description = 'Browse hair, nails, lashes, brows, facials, waxing and massage at Aurora by Tolou in Azizi Riviera, Dubai. Open daily 11:00–21:00. Request your appointment on WhatsApp.';
 const phone = site.phone.replace(/\D/g, '');
 const directWhatsApp = 'https://wa.me/' + phone + '?' + new URLSearchParams({text: 'Hello Aurora by Tolou! I would like to request a salon appointment.'});
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Aurora by Tolou, Azizi Riviera 40, Shop 10, Meydan, Dubai');
@@ -50,7 +49,7 @@ const schema = [...buildHomepageSchema(), buildHomepageFaqSchema(homepage.faqs)]
       <div>
         <p class="location">Azizi Riviera, Meydan · Dubai</p>
         <h1 id="salon-title">Aurora by Tolou</h1>
-        <p class="lead">Beauty salon for women in Dubai. Explore hair, nails, lashes, brows and facial treatments.</p>
+        <p class="lead">Beauty salon for women in Dubai. Explore hair, nails, lashes, brows, facials, waxing and massage.</p>
       </div>
       <a href="#visit" class="hours">Open daily · 11:00–21:00</a>
     </section>
@@ -64,21 +63,23 @@ const schema = [...buildHomepageSchema(), buildHomepageFaqSchema(homepage.faqs)]
     <div class="booking-grid">
       <section id="services" aria-labelledby="treatment-title">
         <h2 id="treatment-title">Treatments</h2>
-        <div class="filter-row" aria-label="Filter treatments" hidden data-filters>
-          {groups.map((group, index) => <button type="button" data-filter={group} aria-pressed={index === 0 ? 'true' : 'false'}>{group}</button>)}
-        </div>
-        <ul class="treatments" aria-label="Available treatments">
-          {treatments.map((treatment) => (
-            <li data-category={treatment.category}>
-              <div>
-                <h3>{treatment.title}</h3>
-                <span>{[treatment.duration, treatment.category].filter(Boolean).join(' · ')}</span>
-              </div>
-              <strong>{treatment.price === null ? 'Ask for price' : 'AED ' + treatment.price}</strong>
-              <a class="select-treatment" data-treatment={treatment.id} href="#booking" aria-label={'Request ' + treatment.title}>Select</a>
-            </li>
-          ))}
-        </ul>
+        {categories.map((category, index) => (
+          <details class="treatment-group" open={index === 0}>
+            <summary><h3>{category.name}</h3><span>{category.services.length} options</span></summary>
+            <ul class="treatments" aria-label={category.name}>
+              {category.services.map((treatment) => (
+                <li>
+                  <div>
+                    <h4>{treatment.title}</h4>
+                    <span>{treatment.duration}</span>
+                  </div>
+                  <strong>{(treatment.from ? 'From ' : '') + 'AED ' + treatment.price}</strong>
+                  <a class="select-treatment" data-treatment={treatment.id} href="#booking" aria-label={'Request ' + treatment.label}>Select</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
       </section>
 
       <aside id="booking" class="booking-panel" aria-labelledby="booking-title">
@@ -88,7 +89,11 @@ const schema = [...buildHomepageSchema(), buildHomepageFaqSchema(homepage.faqs)]
           <label for="salon-service">Treatment</label>
           <select id="salon-service" name="service" required>
             <option value="">Choose a treatment</option>
-            {treatments.map((treatment) => <option value={treatment.id}>{treatment.title}</option>)}
+            {categories.map((category) => (
+              <optgroup label={category.name}>
+                {category.services.map((treatment) => <option value={treatment.id}>{treatment.label}</option>)}
+              </optgroup>
+            ))}
             <option value="advice">Other treatment or advice</option>
           </select>
           <div class="date-time">
@@ -174,18 +179,6 @@ const schema = [...buildHomepageSchema(), buildHomepageFaqSchema(homepage.faqs)]
       window.location.assign('https://wa.me/' + form.dataset.phone + '?' + new URLSearchParams({text: message}));
     });
   }
-  const filters = document.querySelector<HTMLElement>('[data-filters]');
-  if (filters) {
-    filters.hidden = false;
-    const buttons = filters.querySelectorAll<HTMLButtonElement>('[data-filter]');
-    const rows = document.querySelectorAll<HTMLElement>('[data-category]');
-    buttons.forEach((button) => button.addEventListener('click', () => {
-      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-      rows.forEach((row) => {
-        row.hidden = button.dataset.filter !== 'All treatments' && button.dataset.filter !== row.dataset.category;
-      });
-    }));
-  }
 </script>
 
 <style>
@@ -209,12 +202,15 @@ const schema = [...buildHomepageSchema(), buildHomepageFaqSchema(homepage.faqs)]
   .main-photo { grid-row: span 2; }
   .booking-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 360px); gap: clamp(24px, 5vw, 64px); margin: 48px 0; align-items: start; }
   h2 { font-size: clamp(2rem, 4vw, 3.05rem); line-height: 1.02; font-weight: 700; margin: 0 0 15px; }
-  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 15px; }
-  .filter-row button, .select-treatment { border: 1px solid #bda790; border-radius: 7px; color: #51392d; background: transparent; padding: 9px 12px; min-height: 44px; font-size: .875rem; }
-  .filter-row button[aria-pressed="true"] { background: #eee1d3; border-color: #6f5140; font-weight: 600; }
+  .select-treatment { border: 1px solid #bda790; border-radius: 7px; color: #51392d; background: transparent; padding: 9px 12px; min-height: 44px; font-size: .875rem; }
+  .treatment-group { border-bottom: 1px solid #e7ded1; }
+  .treatment-group summary { cursor: pointer; padding: 14px 10px; }
+  .treatment-group summary:hover { background: #f4ebe0; }
+  .treatment-group summary h3 { display: inline; margin-inline-start: 5px; font-size: 1.075rem; font-weight: 650; }
+  .treatment-group summary span { color: #66554b; margin-inline-start: 10px; font-size: .875rem; }
   .treatments { padding: 0; list-style: none; }
   .treatments li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 13px; padding: 15px 0; border-bottom: 1px solid #e7ded1; }
-  .treatments h3 { font-size: 1rem; margin: 0 0 3px; font-weight: 650; }
+  .treatments h4 { font-size: 1rem; margin: 0 0 3px; font-weight: 650; }
   .treatments span { color: #66554b; font-size: .875rem; }
   .treatments strong { white-space: nowrap; font-size: .875rem; }
   .select-treatment { display: inline-flex; align-items: center; }
